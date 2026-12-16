@@ -1,4 +1,3 @@
-cat << 'EOF' > scripts/open-dashboards.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -44,5 +43,3 @@ fi
 
 echo "Dashboards are live! Press Ctrl+C when you are done viewing."
 wait
-EOF
-chmod +x scripts/open-dashboards.sh
