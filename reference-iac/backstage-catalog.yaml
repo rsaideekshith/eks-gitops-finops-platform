@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: eks-gitops-finops-platform
+  description: Hardened Multi-Tenant Amazon EKS Platform with Karpenter & FinOps
+  annotations:
+    https://github.com: rsaideekshith/eks-gitops-finops-platform
+    argocd/app-name: root-platform-app
+spec:
+  type: service
+  lifecycle: production
+  owner: platform-engineering

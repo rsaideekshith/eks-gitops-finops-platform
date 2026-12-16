@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-platform-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com
+    targetRevision: main
+    path: gitops
+  destination:
+    server: https://default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

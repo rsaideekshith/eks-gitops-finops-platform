@@ -1,0 +1,50 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: wave-1-observability-finops
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  generators:
+    - list:
+        elements:
+          - name: kube-prometheus-stack
+            repo: https://github.io
+            chart: kube-prometheus-stack
+            version: 65.5.0
+            namespace: monitoring
+          - name: opentelemetry-collector
+            repo: https://github.io
+            chart: opentelemetry-collector
+            version: 0.108.0
+            namespace: monitoring
+          - name: opencost
+            repo: https://github.io
+            chart: opencost
+            version: 1.41.0
+            namespace: opencost
+          - name: robusta
+            repo: https://googleapis.com
+            chart: robusta
+            version: 0.16.0
+            namespace: monitoring
+  template:
+    metadata:
+      name: "{{name}}"
+    spec:
+      project: default
+      source:
+        repoURL: "{{repo}}"
+        chart: "{{chart}}"
+        targetRevision: "{{version}}"
+      destination:
+        server: https://default.svc
+        namespace: "{{namespace}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true

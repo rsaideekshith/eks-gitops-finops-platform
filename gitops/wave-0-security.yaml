@@ -1,0 +1,53 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: wave-0-security-and-crds
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  generators:
+    - list:
+        elements:
+          - name: kyverno
+            repo: https://github.io
+            chart: kyverno
+            version: 3.3.0
+            namespace: kyverno
+          - name: cert-manager
+            repo: https://jetstack.io
+            chart: cert-manager
+            version: v1.16.1
+            namespace: cert-manager
+          - name: external-secrets
+            repo: https://external-secrets.io
+            chart: external-secrets
+            version: 0.10.5
+            namespace: external-secrets
+          - name: falco
+            repo: https://github.io
+            chart: falco
+            version: 4.13.0
+            namespace: falco
+  template:
+    metadata:
+      name: "{{name}}"
+    spec:
+      project: default
+      source:
+        repoURL: "{{repo}}"
+        chart: "{{chart}}"
+        targetRevision: "{{version}}"
+        helm:
+          values: |
+            installCRDs: true
+      destination:
+        server: https://default.svc
+        namespace: "{{namespace}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
