@@ -39,7 +39,7 @@ spec:
         chart: "{{chart}}"
         targetRevision: "{{version}}"
       destination:
-        server: https://default.svc
+        server: https://kubernetes.default.svc
         namespace: "{{namespace}}"
       syncPolicy:
         automated:

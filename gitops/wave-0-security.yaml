@@ -42,7 +42,7 @@ spec:
           values: |
             installCRDs: true
       destination:
-        server: https://default.svc
+        server: https://kubernetes.default.svc
         namespace: "{{namespace}}"
       syncPolicy:
         automated:
