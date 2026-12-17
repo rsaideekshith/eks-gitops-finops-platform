@@ -1,5 +1,4 @@
-# Intentional lab exception: single-developer kubectl access without VPN/bastion (IAM auth enforced)
+AVD-AWS-0041
+AVD-AWS-0104
 AWS-0041
-
-# Intentional lab exception: private subnet worker nodes need outbound HTTPS via NAT Gateway for Helm/ECR
 AWS-0104
