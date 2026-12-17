@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Trivy IaC & Kubernetes Misconfiguration Scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'config'
           scan-ref: '.'
@@ -31,7 +31,7 @@ jobs:
         run: docker build -t demo-app:${{ github.sha }} ./app
 
       - name: Trivy Container Image Vulnerability Scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: 'demo-app:${{ github.sha }}'
           format: 'table'
