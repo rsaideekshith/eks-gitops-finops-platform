@@ -34,7 +34,12 @@ resource "helm_release" "karpenter" {
     })
   ]
 
-  depends_on = [module.eks, module.karpenter]
+    depends_on = [
+    module.eks,
+    module.karpenter,
+    helm_release.aws_load_balancer_controller
+  ]
+
 }
 
 resource "helm_release" "aws_load_balancer_controller" {
