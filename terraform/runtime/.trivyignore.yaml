@@ -1,5 +1,0 @@
-misconfigurations:
-  - id: AWS-0041
-    statement: Intentional for single-developer lab kubectl access without a corporate VPN/bastion; IAM authentication is strictly enforced on the EKS API endpoint.
-  - id: AWS-0104
-    statement: Worker nodes in private subnets require outbound HTTPS (443) via NAT Gateway to pull public Helm charts and container images.
