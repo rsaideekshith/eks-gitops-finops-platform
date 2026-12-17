@@ -8,7 +8,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com
+    repoURL: https://github.comrsaideekshith/eks-gitops-finops-platform.git
+
     targetRevision: main
     path: karpenter
   destination:
