@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: demo-app
-          image: public.ecr.aws/docker/library/python:3.11-slim # Replaced automatically by GitHub Actions ECR push
+          image: https://amazonaws.com
           command: ["python", "-m", "http.server", "8000"]
           ports:
             - containerPort: 8000
