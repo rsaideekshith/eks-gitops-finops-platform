@@ -15,6 +15,13 @@ spec:
           - name: demo-fastapi-app
             path: manifests/demo-app
             namespace: default
+          - name: velero-backup-schedules
+            path: backup
+            namespace: velero
+          # Uncomment below when you want Argo CD to provision the Shared AWS ALB:
+          # - name: shared-alb-ingress
+          #   path: ingress
+          #   namespace: default
   template:
     metadata:
       name: "{{name}}"
