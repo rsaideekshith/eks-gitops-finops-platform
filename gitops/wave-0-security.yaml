@@ -42,7 +42,7 @@ spec:
           values: |
             installCRDs: true
             driver:
-              kind: modern_ebpf
+              kind: ebpf
             resources:
               requests:
                 cpu: 100m
