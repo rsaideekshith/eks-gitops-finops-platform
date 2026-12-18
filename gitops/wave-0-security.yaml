@@ -43,6 +43,12 @@ spec:
             installCRDs: true
             driver:
               kind: modern_ebpf
+            resources:
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                memory: 512Mi
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{namespace}}"
