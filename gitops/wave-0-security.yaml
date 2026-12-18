@@ -49,6 +49,8 @@ spec:
                 memory: 256Mi
               limits:
                 memory: 1Gi
+            falco:
+              syscall_buf_size_preset: 2
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{namespace}}"
