@@ -15,25 +15,19 @@ spec:
           - name: demo-fastapi-app
             path: manifests/demo-app
             namespace: default
-          - name: velero-backup-schedules
-            path: backup
-            namespace: velero
-          # Uncomment below when you want Argo CD to provision the Shared AWS ALB:
-          # - name: shared-alb-ingress
-          #   path: ingress
-          #   namespace: default
   template:
     metadata:
       name: "{{name}}"
     spec:
       project: default
       source:
-        repoURL: https://github.com/rsaideekshith/eks-gitops-finops-platform.git
-
+        repoURL: https://github.com
         targetRevision: main
         path: "{{path}}"
+        directory:
+          exclude: "*.enc.yaml"
       destination:
-        server: https://kubernetes.default.svc
+        server: https://default.svc
         namespace: "{{namespace}}"
       syncPolicy:
         automated:
@@ -41,3 +35,4 @@ spec:
           selfHeal: true
         syncOptions:
           - CreateNamespace=true
+          - SkipDryRunOnMissingResource=true
