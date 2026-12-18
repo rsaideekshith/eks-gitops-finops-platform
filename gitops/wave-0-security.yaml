@@ -41,6 +41,8 @@ spec:
         helm:
           values: |
             installCRDs: true
+            driver:
+              kind: modern_ebpf
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{namespace}}"
