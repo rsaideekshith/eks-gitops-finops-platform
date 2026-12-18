@@ -21,7 +21,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.comrsaideekshith/eks-gitops-finops-platform.git
+        repoURL: https://github.comrsaideekshith/eks-gitops-finops-platform.gitrsaideekshith/eks-gitops-finops-platform.git
         targetRevision: main
         path: "{{path}}"
         directory:
