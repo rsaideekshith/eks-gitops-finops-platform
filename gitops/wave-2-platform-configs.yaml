@@ -21,13 +21,13 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com
+        repoURL: https://github.comrsaideekshith/eks-gitops-finops-platform.git
         targetRevision: main
         path: "{{path}}"
         directory:
           exclude: "*.enc.yaml"
       destination:
-        server: https://default.svc
+        server: https://kubernetes.default.svc
         namespace: "{{namespace}}"
       syncPolicy:
         automated:
