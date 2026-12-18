@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: wave-1-observability-finops
+  name: wave-1-observability
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "1"
@@ -10,24 +10,24 @@ spec:
     - list:
         elements:
           - name: kube-prometheus-stack
-            repo: https://github.io
+            repo: https://prometheus-community.github.io/helm-charts
             chart: kube-prometheus-stack
-            version: 65.5.0
+            version: 66.2.1
             namespace: monitoring
           - name: opentelemetry-collector
-            repo: https://github.io
+            repo: https://open-telemetry.github.io/opentelemetry-helm-charts
             chart: opentelemetry-collector
-            version: 0.108.0
+            version: 0.111.0
             namespace: monitoring
           - name: opencost
-            repo: https://github.io
+            repo: https://opencost.github.io/opencost-helm-chart
             chart: opencost
-            version: 1.41.0
+            version: 1.43.0
             namespace: opencost
           - name: robusta
-            repo: https://googleapis.com
+            repo: https://robusta-charts.https://googleapis.com
             chart: robusta
-            version: 0.16.0
+            version: 0.19.0
             namespace: monitoring
   template:
     metadata:

@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: wave-0-security-and-crds
+  name: wave-0-security
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "0"
@@ -10,22 +10,22 @@ spec:
     - list:
         elements:
           - name: kyverno
-            repo: https://github.io
+            repo: https://kyverno.github.io/kyverno/
             chart: kyverno
             version: 3.3.0
             namespace: kyverno
           - name: cert-manager
-            repo: https://jetstack.io
+            repo: https://charts.jetstack.io
             chart: cert-manager
             version: v1.16.1
             namespace: cert-manager
           - name: external-secrets
-            repo: https://external-secrets.io
+            repo: https://charts.external-secrets.io
             chart: external-secrets
             version: 0.10.5
             namespace: external-secrets
           - name: falco
-            repo: https://github.io
+            repo: https://falcosecurity.github.io/charts
             chart: falco
             version: 4.13.0
             namespace: falco
