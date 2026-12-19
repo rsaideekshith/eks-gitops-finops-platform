@@ -33,7 +33,7 @@ resource "kubectl_manifest" "karpenter_node_class" {
         deviceName = "/dev/xvda"
         ebs = {
           deleteOnTermination = true
-          volumeSize          = 30
+          volumeSize          = "30Gi"
           volumeType          = "gp3"
           encrypted           = true
         }
