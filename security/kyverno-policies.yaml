@@ -3,7 +3,7 @@ kind: ClusterPolicy
 metadata:
   name: disallow-latest-tag-and-require-limits
 spec:
-  validationFailureAction: Audit
+  validationFailureAction: Enforce
   background: true
   rules:
     - name: disallow-latest-image-tag
@@ -11,6 +11,10 @@ spec:
         any:
           - resources:
               kinds: ["Pod"]
+      exclude:
+        any:
+          - resources:
+              namespaces: ["kube-system", "argocd", "monitoring", "falco", "kyverno", "cert-manager", "external-secrets", "opencost"]
       validate:
         message: "Using ':latest' image tag is forbidden in production."
         pattern:
@@ -22,6 +26,10 @@ spec:
         any:
           - resources:
               kinds: ["Pod"]
+      exclude:
+        any:
+          - resources:
+              namespaces: ["kube-system", "argocd", "monitoring", "falco", "kyverno", "cert-manager", "external-secrets", "opencost"]
       validate:
         message: "CPU and memory requests/limits are mandatory for Karpenter rightsizing."
         pattern:
