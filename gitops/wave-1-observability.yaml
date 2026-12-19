@@ -14,21 +14,35 @@ spec:
             chart: kube-prometheus-stack
             version: 66.2.1
             namespace: monitoring
+            values: ""
           - name: opentelemetry-collector
             repo: https://open-telemetry.github.io/opentelemetry-helm-charts
             chart: opentelemetry-collector
             version: 0.111.0
             namespace: monitoring
+            values: |
+              mode: deployment
+              image:
+                repository: otel/opentelemetry-collector-k8s
           - name: opencost
             repo: https://opencost.github.io/opencost-helm-chart
             chart: opencost
             version: 1.43.0
             namespace: opencost
+            values: |
+              opencost:
+                prometheus:
+                  internal:
+                    enabled: true
+                    serviceName: kube-prometheus-stack-prometheus
+                    namespaceName: monitoring
+                    port: 9090
           - name: robusta
-            repo: https://robusta-charts.storage.googleapis.com://googleapis.com
+            repo: https://robusta-charts.storage.googleapis.com
             chart: robusta
             version: 0.19.0
             namespace: monitoring
+            values: ""
   template:
     metadata:
       name: "{{name}}"
@@ -39,17 +53,7 @@ spec:
         chart: "{{chart}}"
         targetRevision: "{{version}}"
         helm:
-          values: |
-            mode: deployment
-            image:
-              repository: otel/opentelemetry-collector-k8s
-            opencost:
-              prometheus:
-                internal:
-                  enabled: true
-                  serviceName: kube-prometheus-stack-prometheus
-                  namespaceName: monitoring
-                  port: 9090
+          values: "{{values}}"
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{namespace}}"
