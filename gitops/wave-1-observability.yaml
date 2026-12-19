@@ -38,6 +38,15 @@ spec:
         repoURL: "{{repo}}"
         chart: "{{chart}}"
         targetRevision: "{{version}}"
+        helm:
+          values: |
+            opencost:
+              prometheus:
+                internal:
+                  enabled: true
+                  serviceName: kube-prometheus-stack-prometheus
+                  namespaceName: monitoring
+                  port: 9090
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{namespace}}"
