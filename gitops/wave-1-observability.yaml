@@ -12,13 +12,13 @@ spec:
     - list:
         elements:
           - name: kube-prometheus-stack
-            repo: https://prometheus-community.github.io/helm-charts
+            repo: https://github.io
             chart: kube-prometheus-stack
             version: 66.2.1
             namespace: monitoring
             values: ""
           - name: opentelemetry-collector
-            repo: https://open-telemetry.github.io/opentelemetry-helm-charts
+            repo: https://github.io
             chart: opentelemetry-collector
             version: 0.111.0
             namespace: monitoring
@@ -27,7 +27,7 @@ spec:
               image:
                 repository: otel/opentelemetry-collector-k8s
           - name: opencost
-            repo: https://opencost.github.io/opencost-helm-chart
+            repo: https://github.io
             chart: opencost
             version: 1.43.0
             namespace: opencost
@@ -40,7 +40,7 @@ spec:
                     namespaceName: monitoring
                     port: 9090
           - name: robusta
-            repo: https://robusta-charts.storage.googleapis.com
+            repo: https://googleapis.com
             chart: robusta
             version: 0.19.0
             namespace: monitoring
@@ -57,7 +57,7 @@ spec:
         helm:
           values: "{{.values}}"
       destination:
-        server: https://kubernetes.default.svc
+        server: https://default.svc
         namespace: "{{.namespace}}"
       syncPolicy:
         automated:
