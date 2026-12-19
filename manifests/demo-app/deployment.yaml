@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: demo-app
-          image: https://amazonaws.com
+          image: 788842770838.dkr.ecr.https://amazonaws.com:dc07b0ed6d063e1aa4d96f5c75f461ad947f943e
           command: ["python", "-m", "http.server", "8000"]
           ports:
             - containerPort: 8000
