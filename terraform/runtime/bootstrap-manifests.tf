@@ -10,17 +10,18 @@ provider "kubectl" {
   }
 }
 
-# --- Day-0 Karpenter EC2NodeClass (Binds directly to Terraform Node Role, Subnets & SG) ---
+# --- Day-0 Karpenter EC2NodeClass (Hardened with IMDSv2 Hop-Limit=1 & Encrypted EBS) ---
 resource "kubectl_manifest" "karpenter_node_class" {
   yaml_body = yamlencode({
     apiVersion = "karpenter.k8s.aws/v1"
     kind       = "EC2NodeClass"
     metadata   = { name = "default" }
     spec = {
-      amiFamily = "AL2023"
-      amiSelectorTerms = [{ alias = "al2023@latest" }]
-      role = aws_iam_role.eks_nodes.name
-      subnetSelectorTerms = [{ tags = { "karpenter.sh/discovery" = aws_eks_cluster.main.name } }]
+      amiFamily                = "AL2023"
+      role                     = aws_iam_role.eks_nodes.name
+      associatePublicIPAddress = false
+      amiSelectorTerms         = [{ alias = "al2023@latest" }]
+      subnetSelectorTerms      = [{ tags = { "karpenter.sh/discovery" = aws_eks_cluster.main.name } }]
       securityGroupSelectorTerms = [{ tags = { "karpenter.sh/discovery" = aws_eks_cluster.main.name } }]
       metadataOptions = {
         httpEndpoint            = "enabled"
@@ -32,7 +33,7 @@ resource "kubectl_manifest" "karpenter_node_class" {
         deviceName = "/dev/xvda"
         ebs = {
           deleteOnTermination = true
-          volumeSize          = 50
+          volumeSize          = 30
           volumeType          = "gp3"
           encrypted           = true
         }
