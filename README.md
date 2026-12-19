@@ -15,7 +15,7 @@ GitHub Actions DevSecOps Pipeline
                                           │
                                           ▼
 Terraform Split-State Infrastructure (ap-southeast-2)
-  ├── Persistent Layer: ECR Registry, IAM Roles, AWS \$25 Cost Budget
+  ├── Persistent Layer: ECR Registry, IAM Roles, AWS $25 Cost Budget
   └── Runtime Layer: Private VPC, Single NAT Gateway, EKS v1.31, Pod Identity, Karpenter
                                           │
                                           ▼
@@ -85,8 +85,8 @@ kubectl apply -f gitops/root-app.yaml
 ### 5. Zero-Cost Nightly Teardown
 Strips Argo CD cascade finalizers for fast deletion and destroys all hourly runtime AWS compute while keeping ECR images intact.
 ```bash
-for app in \$(kubectl get applications -n argocd -o name 2>/dev/null); do
-  kubectl patch "\$app" -n argocd --type merge -p '{"metadata":{"finalizers":null}}'
+for app in $(kubectl get applications -n argocd -o name 2>/dev/null); do
+  kubectl patch "$app" -n argocd --type merge -p '{"metadata":{"finalizers":null}}'
 done
 
 cd terraform/runtime
