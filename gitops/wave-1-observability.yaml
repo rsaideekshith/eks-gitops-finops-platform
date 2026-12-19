@@ -40,6 +40,7 @@ spec:
         targetRevision: "{{version}}"
         helm:
           values: |
+            mode: deployment
             opencost:
               prometheus:
                 internal:
